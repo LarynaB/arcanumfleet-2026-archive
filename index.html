@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArcanumFleet 2026 Archive — Ship's Log, Solana Time Capsule &amp; Gemini Reflection</title>
+<link rel="icon" type="image/png" href="/assets/arcanum-logo.png">
+<meta name="description" content="Interactive 2026 developer archive by Laryna Billinghurst (ArcanumFleet) with Solana Memo SHA-256 time-capsule attestation and Google AI Gemini reflection.">
+<style>
+  :root { --bg:#070b14; --panel:#0f172a; --panel2:#111c33; --border:#1e293b; --accent:#38bdf8; --gold:#fbbf24; --green:#34d399; --purple:#a855f7; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px 64px; }
+  .brandbar { display:flex; align-items:center; justify-content:space-between; padding:18px 0 14px 54px; gap:12px; flex-wrap:wrap; border-bottom:1px solid rgba(30,41,59,.7); margin-bottom:22px; }
+  .brand-left { display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; }
+  .brand-name { font-size:18px; font-weight:800; letter-spacing:-.01em; line-height:1.1; }
+  .brand-sub { font-size:11.5px; color:var(--muted); display:block; font-weight:500; }
+  .nav-links { display:flex; gap:10px; flex-wrap:wrap; }
+  .nav-links a { font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; padding:7px 13px; border-radius:999px; border:1px solid var(--border); background:var(--panel); }
+  .nav-links a:hover { border-color:var(--accent); color:#fff; }
+  .hero { text-align:center; padding:8px 0 24px; }
+  .badge { display:inline-block; font-size:12.5px; font-weight:700; color:var(--gold); background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.35); padding:4px 14px; border-radius:999px; margin-bottom:12px; }
+  h1 { font-size:38px; line-height:1.15; margin:0 0 10px; color:#fff; }
+  h1 span { color:var(--accent); }
+  .lead { font-size:16px; color:var(--muted); max-width:780px; margin:0 auto 20px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:22px; }
+  .stat { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; }
+  .stat b { display:block; font-size:28px; color:var(--accent); line-height:1.2; }
+  .stat span { font-size:12.5px; color:var(--muted); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:18px; }
+  .btn { cursor:pointer; font-family:inherit; font-size:13px; font-weight:700; border-radius:10px; padding:8px 14px; border:1px solid var(--border); background:var(--panel); color:var(--text); }
+  .btn.active, .btn.primary { background:var(--accent); color:#020617; border-color:var(--accent); }
+  .timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-bottom:24px; }
+  .item { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+  .item-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+  .item h3 { margin:0 0 6px; font-size:16.5px; color:#fff; }
+  .item p { margin:0 0 12px; font-size:13px; color:var(--muted); }
+  .pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.3); }
+  .item a { font-size:12.5px; font-weight:700; color:var(--gold); text-decoration:none; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-bottom:22px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .card h2 { margin:0 0 6px; font-size:17px; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card p.sub { margin:0 0 12px; font-size:13px; color:var(--muted); }
+  pre { background:#050912; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12px; overflow-x:auto; color:#cbd5e1; white-space:pre-wrap; word-break:break-all; }
+  input[type="password"] { width:100%; background:#090f1d; color:#fff; border:1px solid var(--border); border-radius:9px; padding:8px 11px; font-size:13px; margin-bottom:10px; }
+  .footer { text-align:center; margin-top:26px; font-size:12.5px; color:var(--muted); }
+  .footer a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar">
+    <a class="brand-left" href="/overview" title="Back to ArcanumFleet Overview">
+      <div>
+        <span class="brand-name">ArcanumFleet</span>
+        <span class="brand-sub">2026 Ship's Log · On-Chain Time Capsule &amp; Gemini Archive</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/overview">Overview</a>
+      <a href="https://github.com/LarynaB/arcanumfleet-2026-archive" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="badge">DEV New Year Challenge 2026 · Best Use of Solana &amp; Best Use of Google AI</div>
+    <h1>My 2026 <span>Ship's Log Archive</span></h1>
+    <p class="lead">
+      A personal interactive time capsule of everything I built in 2026 with <strong>ArcanumFleet</strong> — from Solana Seeker APKs and NVIDIA OpenShell sandboxes to Sentry-traced open-weight agents, Nym privacy relays, and Bittensor Testnet NetUID 827.
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>12+</b><span>Shipped Public Builds</span></div>
+    <div class="stat"><b>5-for-5</b><span>Solana Long-Tail Sweep</span></div>
+    <div class="stat"><b>3-for-3</b><span>DEV.to December Challenges</span></div>
+    <div class="stat"><b>NetUID 827</b><span>Live Bittensor Testnet Subnet</span></div>
+  </div>
+
+  <div class="filters">
+    <button class="btn active" data-f="ALL">All 2026 Milestones</button>
+    <button class="btn" data-f="Solana">Solana</button>
+    <button class="btn" data-f="AI">AI &amp; Agents</button>
+    <button class="btn" data-f="Privacy">Privacy &amp; Infra</button>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2><span>Solana On-Chain Time Capsule</span><span class="pill">Best Use of Solana</span></h2>
+      <p class="sub">Generates a deterministic WebCrypto <strong>SHA-256 digest</strong> of this entire 2026 archive and formats a verifiable <strong>Solana Memo Program</strong> attestation payload (<code>MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr</code>).</p>
+      <button class="btn primary" id="btn-hash">Seal 2026 Archive SHA-256 &amp; Memo</button>
+      <pre id="solana-out">Click "Seal 2026 Archive SHA-256 &amp; Memo" to compute the deterministic on-chain capsule payload...</pre>
+    </div>
+
+    <div class="card">
+      <h2><span>Google AI (Gemini) 2026 Reflection</span><span class="pill" style="color:#c084fc;border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.14);">Best Use of Google AI</span></h2>
+      <p class="sub">Synthesizes my 2026 milestones into a personal 2027 trajectory using <strong>Gemini 2.5 Flash</strong> (optional Google AI Studio key stays strictly in your browser, never stored) or instant local synthesis.</p>
+      <input type="password" id="gemini-key" placeholder="Optional: Paste Google AI Studio API key (stays in browser only)">
+      <button class="btn primary" id="btn-gemini">Generate 2026 &rarr; 2027 Reflection</button>
+      <pre id="gemini-out">Click "Generate 2026 -> 2027 Reflection" to synthesize insights from the 2026 archive...</pre>
+    </div>
+  </div>
+
+  <div class="footer">
+    Built by <strong>Laryna Billinghurst (ArcanumFleet)</strong> for the <strong>DEV New Year Challenge</strong> ·
+    <a href="https://github.com/LarynaB/arcanumfleet-2026-archive" target="_blank" rel="noopener">Open-Source on GitHub</a>
+  </div>
+</div>
+
+<script>
+const MILESTONES = [
+  { date: "2026-12-30", cat: "Privacy", title: "Arcanum VerifyNet (Bittensor NetUID 827)", desc: "Claimed live Bittensor Testnet NetUID 827 with a unified 3-layer deterministic x402 verification subnet, SubnetGuard stress-tester, and quorum router.", link: "/verifynet.html" },
+  { date: "2026-12-26", cat: "Privacy", title: "ShadowAgent (BNB Chain × Nym Mixnet)", desc: "Fail-closed, origin-IP-hidden BNB Testnet shadow agent verified live over Nym Mixnet v1.1.91 (213ms direct vs 1368ms Nym, 0 leaked requests).", link: "/shadow-agent.html" },
+  { date: "2026-12-23", cat: "AI", title: "Breathcraft (Presage SmartSpectra)", desc: "100% hands-free bio-responsive cosmic focus game built with Electron + @smartspectra/node-sdk v3.5.0 using live webcam breathing rate.", link: "/breathcraft.html" },
+  { date: "2026-12-22", cat: "AI", title: "Sentry x402 Triage Agent", desc: "Open-weight qwen2.5:3b agent traced with Sentry Python SDK 3.1.0: 6.1x faster (122.14s -> 20.14s), -84.5% tokens, 0 tool errors.", link: "/sentry-agent.html" },
+  { date: "2026-12-21", cat: "Privacy", title: "Workshop Guard (OpenClaw + NVIDIA OpenShell)", desc: "Least-privilege NVIDIA OpenShell v0.1.12 sandbox enforcing L7 REST allowlists and Landlock filesystem blocks for OpenClaw x402 workflows.", link: "/workshop-guard.html" },
+  { date: "2026-12-20", cat: "Solana", title: "x402 Payment-Requirements Validator", desc: "Zero-dependency Python stdlib validator for HTTP 402 payment requirements (EVM + exact 32-byte Solana base58) built for Code Olympics 2026.", link: "/x402-validator" },
+  { date: "2026-12-16", cat: "Solana", title: "Crypto Alchemist (Web + Native Seeker APK)", desc: "Solana NFT triage & 1-tap SPL rent reclaim app with native Expo/React Native Android APK (v1.0.1-seeker) built on our local Linux factory.", link: "/alchemist/" },
+  { date: "2026-12-14", cat: "Solana", title: "Wallet X-Ray, RWA Terminal & Long-Tail Radar", desc: "Completed a 5-for-5 sweep of the CoinGecko × Superteam Solana Long-Tail Hackathon with live CoinGecko API telemetry.", link: "/rwa" }
+];
+
+let filter = "ALL";
+function render() {
+  const el = document.getElementById("timeline");
+  const list = filter === "ALL" ? MILESTONES : MILESTONES.filter(m => m.cat === filter);
+  el.innerHTML = list.map(m => `
+    <div class="item">
+      <div>
+        <div class="item-top"><span style="font-size:12px;color:var(--muted);">${m.date}</span><span class="pill">${m.cat}</span></div>
+        <h3>${m.title}</h3>
+        <p>${m.desc}</p>
+      </div>
+      <a href="${m.link}">Open Live Build &rarr;</a>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll("[data-f]").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-f]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    filter = b.getAttribute("data-f");
+    render();
+  });
+});
+
+document.getElementById("btn-hash").addEventListener("click", async () => {
+  const canonical = JSON.stringify({ owner: "LarynaB", year: 2026, milestones: MILESTONES });
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+  const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  const memo = `arcanumfleet:2026-archive:${hex}`;
+  document.getElementById("solana-out").textContent = JSON.stringify({
+    program: "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+    cluster: "solana:mainnet-beta",
+    memo_utf8: memo,
+    memo_bytes: memo.length,
+    within_566_byte_limit: memo.length <= 566,
+    sha256: hex
+  }, null, 2);
+});
+
+document.getElementById("btn-gemini").addEventListener("click", async () => {
+  const out = document.getElementById("gemini-out");
+  const key = (document.getElementById("gemini-key").value || "").trim();
+  const prompt = `Summarize this 2026 developer archive in 3 concise, inspiring bullet points and suggest 2 bold 2027 goals:\n${JSON.stringify(MILESTONES)}`;
+  if (!key) {
+    out.textContent =
+      "Local Archive Synthesis (add a Google AI Studio key above for live Gemini 2.5 Flash):\n\n" +
+      "• Shipped 12+ live open-source builds across Solana, BNB Chain, Bittensor (NetUID 827), NVIDIA OpenShell, Sentry, and Presage SmartSpectra.\n" +
+      "• Proved that solo indie builders can run self-hosted local-first AI workflows (Ollama, Docker, Linux APK builds) at $0 marginal cloud cost.\n" +
+      "• 2027 Trajectory: Turn Arcanum VerifyNet + x402 rails into self-sustaining infrastructure and keep shipping in public every week.";
+    return;
+  }
+  out.textContent = "Calling Google AI (gemini-2.5-flash)...";
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(data, null, 2);
+    out.textContent = text;
+  } catch (err) {
+    out.textContent = `Gemini API error: ${err}`;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
